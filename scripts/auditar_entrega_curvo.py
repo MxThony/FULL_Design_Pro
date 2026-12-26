@@ -87,7 +87,7 @@ def audit_html(path: Path, interno: bool) -> list[str]:
     for m in re.finditer(r"<img\b([^>]*)>", clean_src, re.I):
         attrs = m.group(1)
         src_m = re.search(r'src="([^"]*)"', attrs, re.I)
-        has_data_logo = "data-logo=" in attrs or 'id="lb-img"' in attrs
+        has_data_logo = "data-logo=" in attrs or 'id="lb-img"' in attrs or 'id="mock-lb-img"' in attrs
         if not src_m and not has_data_logo:
             broken_imgs += 1
         elif src_m:
