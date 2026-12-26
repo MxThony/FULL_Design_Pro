@@ -57,6 +57,17 @@ def audit_html(path: Path, interno: bool) -> list[str]:
         if ia_hits:
             errors.append(f"[IA_PUBLICA] Detectada mencao publica a IA/AI ({len(ia_hits)} ocorrencias).")
 
+        # 2b. Limpeza editorial absoluta: zero texto de bastidor, benchmarks ou scripts internos
+        backstage_rules = [
+            (r"modelo\s+sadia|ibm\s*2x|modelo\s+ibis|starbucks|mailchimp|electrolux|heineken", "BENCHMARK_TITULO"),
+            (r"auditar_finalizados_carola\.py|1366\s*[x×]\s*650|1280\s*[x×]\s*620|sem\s+ghostscript|safari\s+standalone", "BASTIDOR_TECNICO"),
+            (r"100%\s*offline\s*·\s*safari|pdf\s+est[aá]tico\s+16:9|zero\s+edit[aá]veis\s+ao\s+cliente|\d+\s+l[aâ]minas\s*·\s*3\s+atos|\d+\s+l[aâ]minas\s+interativas", "PILULA_BASTIDOR"),
+        ]
+        for pat, code in backstage_rules:
+            hits = re.findall(pat, visible_txt, re.I)
+            if hits:
+                errors.append(f"[{code}] Detectado texto de bastidor proibido: {', '.join(sorted(set(hits))[:5])}.")
+
     if re.search(r"#e65d4f", clean_src, re.I):
         errors.append("[CORAL] Detectada cor proibida #E65D4F.")
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CURVO CURTAIN ENGINE — ASSINATURA OFICIAL CURVO BRANDING & LAB.GENS 2027
+   CURVO CURTAIN ENGINE: ASSINATURA OFICIAL CURVO BRANDING & LAB.GENS 2027
    Topbar flutuante em pilula + transicao cortina (uma lamina sobre a outra,
    scale 0.945 + veu sutil na lamina anterior) + .rail-nav + blindagem
    anti-corte em janelas achatadas + mobile <= 860px + @media print 16:9.
@@ -23,10 +23,15 @@
   top: 14px;
   left: 0;
   right: 0;
+  height: auto;
   z-index: 120;
   display: flex;
   justify-content: center;
   padding-inline: 16px;
+  background: transparent !important;
+  border: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   pointer-events: none;
 }
 .topbar {
@@ -38,20 +43,20 @@
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(246, 246, 244, 0.90);
+  gap: 14px;
+  background: rgba(246, 246, 244, 0.92);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(13, 13, 13, 0.10);
+  border: 1px solid rgba(13, 13, 13, 0.09);
   color: #0D0D0D;
-  box-shadow: 0 10px 28px rgba(13, 13, 13, 0.08);
-  transition: background 280ms ease, color 280ms ease, border-color 280ms ease;
+  box-shadow: 0 10px 28px -14px rgba(13, 13, 13, 0.14);
+  transition: background 0.45s var(--curtain-ease), color 0.45s var(--curtain-ease), border-color 0.45s var(--curtain-ease), box-shadow 0.45s var(--curtain-ease);
 }
 .site-header.is-dark .topbar {
-  background: rgba(20, 20, 20, 0.86);
-  border-color: rgba(246, 246, 244, 0.14);
+  background: rgba(20, 20, 20, 0.94);
+  border-color: rgba(143, 184, 165, 0.24);
   color: #F6F6F4;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.55);
 }
 .brand-lockup {
   display: inline-flex;
@@ -65,13 +70,15 @@
   white-space: nowrap;
 }
 .lockup-wm {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.94;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+  font-size: 14px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
 }
-.lockup-wm b { font-weight: 700; letter-spacing: -0.03em; }
+.lockup-wm b { font-weight: 700; }
 .lockup-wm span { font-weight: 300; font-size: 0.86em; opacity: 0.85; }
 .topbar-sep {
   width: 1px;
