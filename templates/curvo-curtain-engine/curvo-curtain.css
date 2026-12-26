@@ -1,0 +1,314 @@
+/* ==========================================================================
+   CURVO CURTAIN ENGINE — ASSINATURA OFICIAL CURVO BRANDING & LAB.GENS 2027
+   Topbar flutuante em pilula + transicao cortina (uma lamina sobre a outra,
+   scale 0.945 + veu sutil na lamina anterior) + .rail-nav + blindagem
+   anti-corte em janelas achatadas + mobile <= 860px + @media print 16:9.
+   ========================================================================== */
+
+:root {
+  --curtain-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --curtain-dur: 500ms;
+  --header-h: 64px;
+  --pad-y: clamp(14px, 2.2vh, 28px);
+  --gap: clamp(11px, 1.7vh, 20px);
+  --h1-sz: clamp(32px, min(4.2vw, 6.2vh), 64px);
+  --h2-sz: clamp(22px, min(2.6vw, 3.8vh), 38px);
+  --lead-sz: clamp(13.5px, min(1.15vw, 1.9vh), 16.5px);
+  --card-pad: clamp(13px, min(1.5vw, 2vh), 22px);
+}
+
+/* TOPBAR FLUTUANTE EM PILULA (ASSINATURA UNICA DA CASA) */
+.site-header {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+  pointer-events: none;
+}
+.topbar {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  height: 48px;
+  padding: 0 10px 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(246, 246, 244, 0.90);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(13, 13, 13, 0.10);
+  color: #0D0D0D;
+  box-shadow: 0 10px 28px rgba(13, 13, 13, 0.08);
+  transition: background 280ms ease, color 280ms ease, border-color 280ms ease;
+}
+.site-header.is-dark .topbar {
+  background: rgba(20, 20, 20, 0.86);
+  border-color: rgba(246, 246, 244, 0.14);
+  color: #F6F6F4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+.lockup-wm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.94;
+  font-size: 13px;
+}
+.lockup-wm b { font-weight: 700; letter-spacing: -0.03em; }
+.lockup-wm span { font-weight: 300; font-size: 0.86em; opacity: 0.85; }
+.topbar-sep {
+  width: 1px;
+  height: 18px;
+  background: currentColor;
+  opacity: 0.16;
+  flex-shrink: 0;
+}
+.topbar-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-nav::-webkit-scrollbar { display: none; }
+.topbar-nav button,
+.topbar-nav a {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0.72;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: opacity 160ms ease, background 160ms ease;
+}
+.topbar-nav button:hover,
+.topbar-nav a:hover,
+.topbar-nav button.is-active,
+.topbar-nav a.is-active {
+  opacity: 1;
+  background: rgba(30, 58, 47, 0.12);
+}
+.site-header.is-dark .topbar-nav button.is-active,
+.site-header.is-dark .topbar-nav a.is-active {
+  background: rgba(143, 184, 165, 0.18);
+  color: #8FB8A5;
+}
+.topbar-chapter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(13, 13, 13, 0.06);
+  white-space: nowrap;
+}
+.site-header.is-dark .topbar-chapter {
+  background: rgba(246, 246, 244, 0.10);
+  color: #8FB8A5;
+}
+
+/* RAIL LATERAL DIREITA */
+.rail-nav {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 7px;
+  border-radius: 999px;
+  background: rgba(246, 246, 244, 0.90);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 13, 13, 0.10);
+  transition: background 280ms ease, border-color 280ms ease;
+}
+.rail-nav.is-dark {
+  background: rgba(20, 20, 20, 0.84);
+  border-color: rgba(246, 246, 244, 0.16);
+}
+.rail-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(13, 13, 13, 0.24);
+  cursor: pointer;
+  transition: transform 220ms ease, background 220ms ease;
+}
+.rail-nav.is-dark .rail-dot { background: rgba(246, 246, 244, 0.28); }
+.rail-dot.is-active { background: #1E3A2F; transform: scale(1.38); }
+.rail-nav.is-dark .rail-dot.is-active { background: #8FB8A5; }
+.rail-dot span {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  white-space: nowrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0D0D0D;
+  color: #F6F6F4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.rail-dot:hover span,
+.rail-dot:focus-visible span {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* MODO CORTINA (UMA LAMINA POR CIMA DA OUTRA — NUNCA EMPURRA) */
+@media screen and (min-width: 861px) {
+  html, body { height: 100%; overflow: hidden; }
+  .deck {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--dark, #141414);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--curtain-dur) var(--curtain-ease), opacity var(--curtain-dur) var(--curtain-ease);
+    will-change: transform, opacity;
+  }
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 13, 13, 0.26);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--curtain-dur) var(--curtain-ease);
+    z-index: 4;
+  }
+  .slide.is-past {
+    transform: translate3d(0, 0, 0) scale(0.945);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .slide.is-past::after { opacity: 1; }
+  .slide.is-active {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 3;
+  }
+  .slide.is-future {
+    transform: translate3d(0, 100%, 0);
+    opacity: 1;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .slide-stage {
+    height: 100%;
+    width: 100%;
+    padding: calc(var(--header-h) + var(--pad-y)) clamp(46px, 5vw, 76px) var(--pad-y) clamp(28px, 4vw, 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide-inner {
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(143, 184, 165, 0.45) transparent;
+  }
+}
+
+/* BLINDAGEM ANTI-CORTE JANELA DESKTOP ACHATADA */
+@media screen and (max-height: 780px) and (min-width: 861px) {
+  :root { --header-h: 58px; --pad-y: 12px; --gap: 12px; --card-pad: 14px; }
+}
+@media screen and (max-height: 660px) and (min-width: 861px) {
+  :root { --header-h: 54px; --pad-y: 8px; --gap: 9px; --card-pad: 11px; --h2-sz: 22px; --lead-sz: 13px; }
+  .slide-head { padding-bottom: 8px; }
+  .spec-table th, .spec-table td { padding: 6px 10px; font-size: 12px; }
+}
+
+/* MOBILE INTENCIONAL <= 860px */
+@media screen and (max-width: 860px) {
+  .rail-nav, .topbar-nav, .topbar-sep { display: none !important; }
+  .site-header { position: sticky; top: 8px; padding-inline: 12px; }
+  .topbar { width: 100%; justify-content: space-between; }
+  .deck { position: static; display: block; overflow: visible; }
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+  }
+  .slide-stage { padding: 28px 18px 34px; }
+  .slide-inner { max-height: none; overflow: visible; padding-right: 0; gap: 16px; }
+}
+
+/* @MEDIA PRINT 16:9 LIMPO */
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  html, body { height: auto !important; overflow: visible !important; background: transparent !important; margin: 0 !important; padding: 0 !important; }
+  .site-header, .rail-nav, [data-print-hide] { display: none !important; }
+  .deck { position: static !important; inset: auto !important; overflow: visible !important; display: block !important; background: transparent !important; }
+  .slide {
+    position: relative !important; inset: auto !important;
+    width: 1600px !important; height: 900px !important;
+    opacity: 1 !important; visibility: visible !important; transform: none !important;
+    pointer-events: auto !important; overflow: hidden !important;
+    page-break-after: always !important; break-after: page !important;
+    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+  }
+  .slide::after { display: none !important; }
+  .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+  .slide-stage { height: 900px !important; padding: 46px 68px 40px !important; justify-content: center !important; }
+  .slide-inner { max-width: 1464px !important; max-height: 814px !important; overflow: hidden !important; padding-right: 0 !important; gap: 16px !important; }
+  *, *::before, *::after { filter: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; transition: none !important; animation: none !important; }
+}

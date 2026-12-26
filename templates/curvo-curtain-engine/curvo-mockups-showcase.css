@@ -1,0 +1,61 @@
+/* CURVO MOCKUPS SHOWCASE — Grade 3x2 + Lightbox interativo + Print limpo */
+.mock-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+.mock-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E5E0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.mock-card:hover { transform: translateY(-2px); border-color: #1E3A2F; }
+.mock-card img {
+  width: 100%;
+  height: clamp(110px, 16vh, 174px);
+  object-fit: cover;
+  display: block;
+}
+.mock-cap {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0D0D0D;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(13, 13, 13, 0.90);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.is-open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; }
+.lightbox-close {
+  position: fixed;
+  top: 20px; right: 24px;
+  background: #F6F6F4; color: #0D0D0D;
+  border: 0; border-radius: 999px;
+  padding: 8px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; cursor: pointer;
+}
+@media screen and (max-width: 860px) {
+  .mock-showcase-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .mock-showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .mock-card { transform: none !important; }
+  .lightbox { display: none !important; }
+}
