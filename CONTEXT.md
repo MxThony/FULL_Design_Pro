@@ -46,6 +46,14 @@ Sempre que criarmos ou estruturarmos um site:
 - **Referência opcional fora da Adobe (`CLI-Anything`):** `https://github.com/HKUDS/CLI-Anything` apenas para futuros softwares fora da Adobe (Blender, Inkscape, LibreOffice, Zoom, Audacity) — nunca substitui MCPs/JSX Adobe no macOS.
 - **Regras fixas de produção:** novo doc `1080×1350 px`, Pranchetas ativadas, `150 ppcm`, RGB 8 bit, branco, `sRGB IEC61966-2.1`, pixels quadrados; guias em todas as pranchetas `#FF0000`, `3×3`, margem `90 px` nos 4 lados, limpar existentes; par obrigatório `feed-N` + `story-N` (`1080×1920 px`) e `carrossel-<n>-<slide>` em linha à direita; pastas (topo → base) `logo` (vermelho), `text` (`information`, `title`, `paragraph`, laranja), `imgs` (`effect`, amarelo), `background` (verde-água); importação sempre **Colocar Incorporado** e vetores como **Objeto Inteligente** (editar no Illustrator com `Cmd+S`).
 
+### Pipeline de Vídeo IA, Clone Visual + Voz Local M3 Max e Colab Headless
+
+- **Skill mestre:** `skills/video-ia-edicao-clone/SKILL.md` (cadastrada em `skills/INDEX.md`).
+- **Escopo:** edição V2V no mesmo ângulo, direção de câmera em Blender headless (`bpy`), clone realista visual e clonagem de voz PT-BR local no Mac M3 Max (Qwen3-TTS Apache 2.0 / Chatterbox MIT / Seed-VC STS) ou API (`narrar_elevenlabs.py`), além de testes espelhados A/B.
+- **Execução no Colab Pro:** assíncrona via `scripts/colab_worker_video.py` usando `/content/work`, contrato `Work/job.json` + `Work/status.json` (retomada por tarefa), máximo de 3 retries, segredos via Colab Secrets e `runtime.unassign()` obrigatório no bloco `finally`.
+- **Scripts do pipeline em `scripts/`:** `preparar_video_ia.py`, `blender_previs_headless.py`, `clonar_voz_local.py`, `colab_worker_video.py` e `finalizar_video_ia.py`.
+- **Repertório técnico:** `repertorio/video-ia/` (`direcao/`, `roteiros/`, `bpy_templates/`, `workflows/`, `voz/`).
+
 ### Roteamento de Executores no Mac (Aider Local + Ollama)
 
 Detalhes: [`skills/roteamento-agentes-local/SKILL.md`](./skills/roteamento-agentes-local/SKILL.md).
@@ -93,12 +101,18 @@ IA_automa-o/
 ├── scripts/
 │   ├── aider_local.sh         # Abre o Aider Local (Ollama flint-1.1) com GEMINI.md + skills/INDEX.md e skills sob demanda
 │   ├── anotar_aula.py         # Captura continua (BlackHole), faster-whisper + Ollama/Gemini -> Obsidian (--play / --pause / --stop)
+│   ├── blender_previs_headless.py # Previsao 3D greybox, Depth/Mist pass e folha de contato via Blender headless (bpy)
+│   ├── clonar_voz_local.py    # Clonagem de voz PT-BR local no M3 Max (TTS/STS) com validacao de licenca e -14 LUFS
+│   ├── colab_worker_video.py  # Worker assincrono Colab Pro (/content/work, job.json, status.json, runtime.unassign)
 │   ├── exportar_branding.py   # Exporta HTML standalone + PDF Alta (Playwright) + PDF Low (Ghostscript) com links
+│   ├── finalizar_video_ia.py  # Film grain, LUT opcional, 24fps bt709, mux -14 LUFS e exportacao EDL opcional
 │   ├── llm_router.py          # Cliente GitHub Models (models.inference.ai.azure.com)
 │   ├── narrar_elevenlabs.py   # Gerador de narracao .mp3 via API ElevenLabs (com --dry-run)
-│   └── otimizar_midia.py      # Compressor automatico de imagens (WebP/JPG) e videos (FFmpeg)
+│   ├── otimizar_midia.py      # Compressor automatico de imagens (WebP/JPG) e videos (FFmpeg)
+│   └── preparar_video_ia.py   # Fatia video em takes 5-8s, extrai Frame 0, audio -14 LUFS e resumo para shotlist.json
 └── repertorio/
     ├── videos/                # Videos de referencia locais (pesados, ignorados pelo Git)
+    ├── video-ia/              # Curadoria de direcao, roteiros, bpy_templates, workflows ComfyUI e voz
     ├── estilos-edicao/        # Padroes de ritmo, cortes e presets documentados
     ├── referencias-visuais/   # Frames-chave e referencias esteticas leves
     └── analises/              # Fichas geradas via skills/repertorio-multimodal/SKILL.md

@@ -60,8 +60,20 @@ Arquivos sempre explícitos; se precisar de mais de 1 skill ou o caminho não fo
      3. `*-low.pdf` (versão leve e bem comportada via `IA_automa-o/scripts/exportar_branding.py`, mantendo texto nítido e links clicáveis).
 6. **Criação de Sites (Inspetor de Responsividade Obrigatório):**
    - Sempre que o pedido envolver criar ou estruturar um site, exigir que o agente entregue junto um **HTML de visualização de responsividade em múltiplas telas** (padrão N8.LOOMS: mobile, tablet e desktop) contendo uma **caixinha de URL editável** para o usuário testar tanto um link no ar (`https://...`) quanto um servidor local (`localhost` / porta local).
-7. **Vídeo, 3D e Narração (Fluxo Híbrido):**
-   - Quando envolver vídeo/motion/3D/áudio, aproveitar análise multimodal de referências em `Assets/` ou `IA_automa-o/repertorio/`, narração via ElevenLabs (`narrar_elevenlabs.py`), Blender ou exportação XML/EDL/MCP para Adobe Premiere / After Effects quando houver necessidade de ajuste fino manual.
+7. **Vídeo, 3D, Clone Realista e Narração (Fluxo Híbrido):**
+   - Referencie sempre a skill `video-ia-edicao-clone` para edição de vídeo IA, direção com Blender headless (`bpy`) ou clone realista visual/vocal, além de `scripts/clonar_voz_local.py` (voz local PT-BR no M3 Max) e `scripts/narrar_elevenlabs.py` (API comercial rápida), aproveitando também análise multimodal em `Assets/` ou `IA_automa-o/repertorio/` e exportação EDL/XML/MCP para Adobe Premiere / After Effects quando houver ajuste fino manual.
+   - **Triagem curta obrigatória (máximo 4 perguntas) quando faltar contexto em pedidos de vídeo IA / Blender headless / clone:**
+     1. Qual a pasta do projeto em `2027/` e quais insumos já estão em `Assets/` (vídeo base, fotos de referência, amostra limpa de voz)?
+     2. Qual o tipo de fluxo desejado: A (edição no mesmo ângulo V2V), B (direção de câmera com Blender headless), C (clone realista visual + voz) ou D (teste espelhado A/B)?
+     3. Qual a prioridade de motor: laboratório open-weight (Colab Pro + voz local M3 Max), pacote Google (Flow Omni Flash 1.2 / Veo 3.1 Lite / Nano Banana 3) ou híbrido comercial?
+     4. Qual o formato, duração aproximada e destino final da entrega?
+   - **Estrutura obrigatória na resposta para esses pedidos:**
+     - Executor escolhido em 1 linha (conforme seção 2).
+     - Ferramentas recomendadas por etapa: imagem/Frame 0, vídeo/V2V, voz (`clonar_voz_local.py` TTS/STS ou `narrar_elevenlabs.py`) e pós-produção (`finalizar_video_ia.py`).
+     - Paradas obrigatórias nos Checkpoints Humanos, incluindo o Checkpoint de Áudio antes do lip-sync.
+     - Isolamento estrito em `2027/<Projeto>/Work/` (intermediários) e `2027/<Projeto>/Entregaveis/` (finais).
+     - Contrato `Work/job.json` e `Work/status.json` com execução em `/content/work` e `runtime.unassign()` para tarefas no Colab Pro.
+     - Comunicação honesta separando claramente código/workflow atualizado de arquivo `.mp4`/`.wav` efetivamente renderizado.
 
 ---
 
