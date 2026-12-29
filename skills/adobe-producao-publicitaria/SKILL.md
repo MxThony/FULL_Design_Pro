@@ -11,6 +11,8 @@ Skill mestre operacional para o `agy` executar a produção publicitária repeti
 
 - **Direção de Arte (Usuário):** cria o KV, define fonte, hierarquia, paleta, estilo fotográfico e posicionamento do logo.
 - **Produção / Arte-final (`agy`):** monta pranchetas, busca ativos, aplica estrutura de pastas e guias, adapta formatos, substitui copy/valores em lote, exporta e faz QA visual.
+- **Etapa 1 obrigatória (Trava do KV-Mãe):** em qualquer projeto de social media ou campanha em lote, criar e aprovar primeiro o **KV-mãe** (ex.: `1 feed + 1 story`) antes de desdobrar o restante da grade.
+- **Etapa 2 obrigatória (Quebra em Lotes de Pranchetas):** **proibido** criar um único `.psd` gigante com 20–30+ pranchetas. Dividir projetos maiores em **lotes de no máximo 8 a 10 pranchetas por `.psd`** (organizados por semana ou bloco, ex.: `SEMANA_01_POSTS_01-10.psd`, `SEMANA_02_POSTS_11-20.psd`). Só manter 1 `.psd` único quando a campanha inteira tiver até 10 pranchetas.
 - **Divisão de IAs e Economia de Créditos:**
   - **Adobe Photoshop 2027 (`photoshop-mcp-imt`):** usar IAs nativas do Photoshop para **remoção de fundo (Remove Background)**, **upscale (Generative Upscale)**, **Generative Expand** e **Generative Fill**.
   - **Adobe Illustrator (`krVatsal/illustrator-mcp` / `run_adobe_jsx.sh`):** edição de vetores, artboards e fechamento de print/CMYK.
@@ -86,11 +88,24 @@ Dentro de **cada** prancheta (de cima para baixo):
 - `scripts/ai_inspect_doc.jsx`: mapeia artboards, camadas e textos do Illustrator.
 - Consulte `references/MCP_SETUP_MACOS.md` para instalação de `photoshop-mcp-imt`, `krVatsal/illustrator-mcp` e Magnific MCP.
 
-## 7. Checklist de QA Visual Obrigatório
+## 7. Direção de Arte Boutique (Obrigatória)
 
+Regras invioláveis de composição e produção para peças do estúdio e clientes de alto padrão:
+
+1. **Marca SEMPRE embaixo (rodapé):** proibido colocar o lockup da marca no topo de capas ou peças (no topo, no máximo o símbolo isolado + tag discreta).
+2. **Área segura do grid do Instagram (`1080×1350` a `1080×1440` de altura útil):** manter título, elementos essenciais e assinatura de rodapé dentro desse recorte central, com muito respiro negativo e escala editorial contida (nada grande demais).
+3. **Alinhamento de texto SEMPRE à esquerda (`text-align: left` / parágrafo à esquerda no Photoshop):** proibido texto centralizado; usar distribuição inteligente, hierarquia tipográfica clara e mapeamento do olhar.
+4. **Controle editável obrigatório em Photoshop (`.psd`):** toda peça estática (capas, posts, carrosséis, wallpapers e avatares) deve ser construída em `.psd` editável no Photoshop 2027 (com grupos organizados e recolhidos ao salvar) antes de exportar PNGs finais.
+
+---
+
+## 8. Checklist de QA Visual Obrigatório
+
+- [ ] KV-mãe aprovado antes do desdobramento da grade e projeto dividido em lotes de no máximo **8 a 10 pranchetas por `.psd`** (1 `.psd` único apenas quando a campanha inteira tiver até 10 pranchetas).
 - [ ] Documento em `150 ppcm`, `RGB 8 bit`, `sRGB IEC61966-2.1`, com pranchetas e guias `90 px` `3 × 3` vermelhas (`#FF0000`).
 - [ ] Todo `feed-N` possui seu `story-N` correspondente.
 - [ ] Todos os ativos estão **incorporados** (sem ícones de link quebrado) e vetores como Objeto Inteligente.
-- [ ] Pastas seguem nomes e cores (`logo` vermelho, `text` laranja, `imgs`/`effect` amarelo, `background` verde-água).
+- [ ] Pastas seguem nomes e cores (`logo` vermelho, `text` laranja, `imgs`/`effect` amarelo, `background` verde-água) e grupos salvos recolhidos no `.psd`.
+- [ ] Lockup da marca posicionado no **rodapé** dentro da área segura (`1080×1350`–`1080×1440`), todos os textos **alinhados à esquerda**, com respiro generoso e escala editorial contida.
 - [ ] Nenhum texto cortado, fora das margens/zonas seguras, ou logo distorcido.
 - [ ] Nunca sobrescrever o KV mestre original; exportar versões de aprovação em `04_APROVACAO/` e finais em `05_FINALIZADOS/`.

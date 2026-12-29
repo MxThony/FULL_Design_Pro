@@ -14,10 +14,12 @@ Skill operacional específica para montar peças de Instagram/Meta no **Adobe Ph
 
 ## 2. Regras Obrigatórias de Estrutura
 
-1. **Setup automático:** rodar `../adobe-producao-publicitaria/scripts/ps_setup_projeto.jsx` (150 ppcm, RGB 8 bit, `sRGB IEC61966-2.1`, pranchetas, margem `90 px` + grid `3 × 3` vermelho).
-2. **Par obrigatório `feed-N` → `story-N`:** nunca criar um `feed-N` isolado — todo `feed-N` (`1080 × 1350 px`) precisa vir acompanhado do seu `story-N` (`1080 × 1920 px`, mesmo número).
-3. **Carrosséis contínuos:** nomear como `carrossel-<n>-<slide>` (`1080 × 1350 px`), alinhados em uma única linha horizontal à direita do `story`, colados borda a borda para permitir continuidade visual de fotos, shapes ou tipografia entre slides.
-4. **Pastas coloridas dentro de cada prancheta:**
+1. **Etapa 1 — Trava do KV-Mãe:** em qualquer projeto de social media ou campanha em lote, criar e aprovar primeiro o **KV-mãe** (ex.: `1 feed + 1 story`) antes de desdobrar o restante da grade.
+2. **Etapa 2 — Quebra em Lotes de Pranchetas:** **proibido** criar um único `.psd` gigante com 20–30+ pranchetas. Dividir projetos maiores em **lotes de no máximo 8 a 10 pranchetas por `.psd`** (organizados por semana ou bloco, ex.: `SEMANA_01_POSTS_01-10.psd`, `SEMANA_02_POSTS_11-20.psd`). Manter 1 `.psd` único somente quando a campanha inteira tiver até 10 pranchetas.
+3. **Setup automático:** rodar `../adobe-producao-publicitaria/scripts/ps_setup_projeto.jsx` (150 ppcm, RGB 8 bit, `sRGB IEC61966-2.1`, pranchetas, margem `90 px` + grid `3 × 3` vermelho).
+4. **Par obrigatório `feed-N` → `story-N`:** nunca criar um `feed-N` isolado — todo `feed-N` (`1080 × 1350 px`) precisa vir acompanhado do seu `story-N` (`1080 × 1920 px`, mesmo número).
+5. **Carrosséis contínuos:** nomear como `carrossel-<n>-<slide>` (`1080 × 1350 px`), alinhados em uma única linha horizontal à direita do `story`, colados borda a borda para permitir continuidade visual de fotos, shapes ou tipografia entre slides.
+6. **Pastas coloridas dentro de cada prancheta:**
    - `logo` (Vermelho)
    - `text` (Laranja) → `information`, `title`, `paragraph`
    - `imgs` (Amarelo) → `effect`

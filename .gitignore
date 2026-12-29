@@ -35,4 +35,8 @@ node_modules/
 repertorio/videos/*
 !repertorio/videos/.gitkeep
 
+# Aider, Wrangler & Google Docs shortcuts
 .aider*
+.aider.*
+.wrangler/
+*.gdoc

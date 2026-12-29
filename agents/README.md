@@ -102,16 +102,21 @@ Para tarefas compostas por múltiplos agentes/subagentes, documente o fluxo em `
 - **Zero segredos versionados**: nunca salve tokens, senhas ou chaves em `AGENT.md` ou `config.yaml`.
 - **Atualize o catálogo abaixo** ao adicionar ou aposentar agentes.
 
-## Catálogo de Agentes
+## Catálogo de Agentes (14 agentes)
 
 | Agente | Tipo | Papel | Caminho |
 | :--- | :--- | :--- | :--- |
 | `arquiteto` | `agent` | Define arquitetura, seleciona skills no `INDEX.md` e quebra em subtarefas | [agents/arquiteto.md](./arquiteto.md) |
-| `arquiteto-prompts` | `agent` | Transforma pedidos do estúdio em prompts prontos para `agy`, Claude Code e Codex CLI | [agents/arquiteto-prompts.md](./arquiteto-prompts.md) |
+| `arquiteto-prompts` | `agent` | Transforma pedidos do estúdio em prompts prontos para `agy`, Aider Local, OpenCode/Grok, Claude Code e Codex CLI | [agents/arquiteto-prompts.md](./arquiteto-prompts.md) |
+| `arquiteto-prompts-universal` | `agent` | Versão portátil (macOS/Windows/Linux) do Arquiteto de Prompts para agentes de terminal | [agents/arquiteto-prompts-universal.md](./arquiteto-prompts-universal.md) |
 | `executor-dev` | `subagent` | Implementa código seguindo `superpowers`, valida e testa | [agents/executor-dev.md](./executor-dev.md) |
 | `diretor-arte-video` | `subagent` | Atua com `anti-ai-design`, Motion Design/Remotion, `repertorio-multimodal`, Blender e ponte Adobe | [agents/diretor-arte-video.md](./diretor-arte-video.md) |
+| `diretor-clone-boutique` | `subagent` | Direção e pós-produção 1080p 35mm, legenda Geist com reflow e fechamento oficial F9 de Reels/filmes de clone fotorrealista | [agents/diretor-clone-boutique.md](./diretor-clone-boutique.md) |
+| `diretor-acabamento` | `subagent` | Olhar fino ("feeling") de acabamento para Premiere Pro / vídeo e Photoshop 2027 / artes estáticas, com memória viva em `AJUSTES_FINOS.md` | [agents/diretor-acabamento.md](./diretor-acabamento.md) |
 | `brand-designer` | `subagent` | Audita apresentações -> `brand.json`, gera Brandbook/Guide Visual/Apresentação HTML, Motion e exporta Standalone + PDFs Alta/Low | [agents/brand-designer.md](./brand-designer.md) |
 | `agente-naming` | `agent` | Agente Sênior de Naming (Curvo Branding): briefing -> DNA verbal -> pesquisa competitiva -> territórios -> 300/30 candidatos -> stress test, CNI e Top 3 | [agents/agente-naming.md](./agente-naming.md) |
 | `estrategista-branding` | `agent` | Prompt-Mestre de Estudo Estratégico de Branding a partir de briefing: 6 entregas encadeadas (Overview, Futuros, Posicionamento, Empatia, Pilares e Universo Verbal) com sínteses "Para o slide" | [agents/estrategista-branding.md](./estrategista-branding.md) |
 | `estrategia-apresentacao` | `agent` | Estrategista de Branding, Negócios e Futuros: protocolo aprofundado com pesquisa externa e fontes para construir estudo estratégico completo de apresentação e Tese Central da Marca | [agents/estrategia-apresentacao.md](./estrategia-apresentacao.md) |
-| `revisor-qualidade` | `subagent` | Revisa texto com `texto-humano`, código e detecta estética/texto com "cara de IA" | [agents/revisor-qualidade.md](./revisor-qualidade.md) |
+| `revisor-editorial` | `subagent` | Revisão linguística, editorial e microtipográfica em PT-BR (acentuação, zero travessões, zero `/` solta, zero órfãs, zero bastidor, datas reais) | [agents/revisor-editorial.md](./revisor-editorial.md) |
+| `revisor-qualidade` | `subagent` | Code Review + Auditoria Anti-Slop de UI/Código (delega texto para `revisor-editorial` e entrega técnica final para `auditor-premortem`) | [agents/revisor-qualidade.md](./revisor-qualidade.md) |
+| `auditor-premortem` | `subagent` | Executa auditoria técnica e Pre-Mortem em 5 frentes com scripts CLI (`auditar_finalizados_carola.py`, `auditar_assets_tecnicos.py`, `capturar_qa_mobile.py`) | [agents/auditor-premortem.md](./auditor-premortem.md) |

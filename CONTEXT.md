@@ -44,7 +44,10 @@ Sempre que criarmos ou estruturarmos um site:
   - `magnific`: `https://mcp.magnific.com` (OAuth) — **ESTRITAMENTE banco de stock** (fotos, vetores, ilustrações, ícones); nunca gastar créditos com remoção de fundo ou upscale.
 - **Vetorização local (Apple Silicon):** `~/.venvs/unlimited-svg` (`unlimited-svg-mlx`); temperatura `0–0.3` (logos/diagramas) ou `0.5–0.8` (fotos); compor PNG transparente sobre branco antes de vetorizar.
 - **Referência opcional fora da Adobe (`CLI-Anything`):** `https://github.com/HKUDS/CLI-Anything` apenas para futuros softwares fora da Adobe (Blender, Inkscape, LibreOffice, Zoom, Audacity) — nunca substitui MCPs/JSX Adobe no macOS.
-- **Regras fixas de produção:** novo doc `1080×1350 px`, Pranchetas ativadas, `150 ppcm`, RGB 8 bit, branco, `sRGB IEC61966-2.1`, pixels quadrados; guias em todas as pranchetas `#FF0000`, `3×3`, margem `90 px` nos 4 lados, limpar existentes; par obrigatório `feed-N` + `story-N` (`1080×1920 px`) e `carrossel-<n>-<slide>` em linha à direita; pastas (topo → base) `logo` (vermelho), `text` (`information`, `title`, `paragraph`, laranja), `imgs` (`effect`, amarelo), `background` (verde-água); importação sempre **Colocar Incorporado** e vetores como **Objeto Inteligente** (editar no Illustrator com `Cmd+S`).
+- **Regras fixas de produção:**
+  - **Etapa 1 obrigatória (Trava do KV-Mãe):** em qualquer projeto de social media ou campanha em lote, criar e aprovar primeiro o **KV-mãe** (ex.: `1 feed + 1 story`) antes de desdobrar o restante da grade.
+  - **Etapa 2 obrigatória (Quebra em Lotes de Pranchetas):** proibido criar um único `.psd` gigante com 20–30+ pranchetas. Dividir projetos maiores em **lotes de no máximo 8 a 10 pranchetas por `.psd`** (organizados por semana ou bloco, ex.: `SEMANA_01_POSTS_01-10.psd`, `SEMANA_02_POSTS_11-20.psd`). Só manter 1 `.psd` único quando a campanha inteira tiver até 10 pranchetas.
+  - **Setup do documento:** novo doc `1080×1350 px`, Pranchetas ativadas, `150 ppcm`, RGB 8 bit, branco, `sRGB IEC61966-2.1`, pixels quadrados; guias em todas as pranchetas `#FF0000`, `3×3`, margem `90 px` nos 4 lados, limpar existentes; par obrigatório `feed-N` + `story-N` (`1080×1920 px`) e `carrossel-<n>-<slide>` em linha à direita; pastas (topo → base) `logo` (vermelho), `text` (`information`, `title`, `paragraph`, laranja), `imgs` (`effect`, amarelo), `background` (verde-água); importação sempre **Colocar Incorporado** e vetores como **Objeto Inteligente** (editar no Illustrator com `Cmd+S`).
 
 ### Pipeline de Vídeo IA, Clone Visual + Voz Local M3 Max e Colab Headless
 
@@ -88,16 +91,25 @@ IA_automa-o/
 ├── .gitignore                 # Ignora segredos, caches e midias pesadas (.mp4/.mov/.mkv/.wav/.mp3)
 ├── requirements.txt           # Dependencias Python dos scripts utilitarios
 ├── skills/
-│   ├── INDEX.md               # Indice curto de ativacao sob demanda (ler primeiro)
+│   ├── INDEX.md               # Indice curto de ativacao sob demanda (80 skills indexadas — ler primeiro)
 │   ├── README.md              # Padrao de criacao de skills
 │   └── <nome-da-skill>/       # Skills importadas do GitHub e skills proprias
-├── agents/
-│   ├── README.md              # Padrao de agentes/subagentes e catalogo
+├── agents/                    # Catalogo completo (14 agentes em agents/README.md)
+│   ├── README.md              # Padrao de agentes/subagentes e catalogo completo
 │   ├── arquiteto.md           # Arquitetura, selecao de skills no INDEX.md e quebra em subtarefas
+│   ├── arquiteto-prompts.md   # Prompts prontos para agy, Aider Local, OpenCode/Grok, Claude Code e Codex CLI
+│   ├── arquiteto-prompts-universal.md # Versao portatil (macOS/Windows/Linux) do Arquiteto de Prompts
 │   ├── executor-dev.md        # Implementacao seguindo superpowers, validacao e testes
 │   ├── brand-designer.md      # Apresentacao -> brand.json -> Brandbook/Guide Visual, Motion e exportacao PDF/HTML
 │   ├── diretor-arte-video.md  # Design anti-slop, Motion/Remotion, repertorio multimodal, Blender e ponte Adobe
-│   └── revisor-qualidade.md   # Revisao anti-slop (texto-humano), code review e auditoria visual
+│   ├── diretor-clone-boutique.md # Direcao e pos 1080p 35mm, legenda Geist e fechamento F9 de clone fotorrealista
+│   ├── diretor-acabamento.md  # Olhar fino ("feeling") de Premiere Pro e Photoshop 2027 (le/atualiza AJUSTES_FINOS.md)
+│   ├── agente-naming.md       # Agente Senior de Naming (Curvo Branding)
+│   ├── estrategista-branding.md # Estudo estrategico de branding a partir de briefing
+│   ├── estrategia-apresentacao.md # Estrategia aprofundada e Tese Central da Marca
+│   ├── revisor-editorial.md   # Revisao linguistica, editorial e microtipografica em PT-BR
+│   ├── revisor-qualidade.md   # Code Review + Auditoria Anti-Slop de UI/Codigo
+│   └── auditor-premortem.md   # Auditoria tecnica e Pre-Mortem em 5 frentes com scripts CLI
 ├── scripts/
 │   ├── aider_local.sh         # Abre o Aider Local (Ollama flint-1.1) com GEMINI.md + skills/INDEX.md e skills sob demanda
 │   ├── anotar_aula.py         # Captura continua (BlackHole), faster-whisper + Ollama/Gemini -> Obsidian (--play / --pause / --stop)
@@ -113,7 +125,7 @@ IA_automa-o/
 └── repertorio/
     ├── videos/                # Videos de referencia locais (pesados, ignorados pelo Git)
     ├── video-ia/              # Curadoria de direcao, roteiros, bpy_templates, workflows ComfyUI e voz
-    ├── estilos-edicao/        # Padroes de ritmo, cortes e presets documentados
+    ├── estilos-edicao/        # Padroes de ritmo, cortes, presets e memoria viva (AJUSTES_FINOS.md)
     ├── referencias-visuais/   # Frames-chave e referencias esteticas leves
     └── analises/              # Fichas geradas via skills/repertorio-multimodal/SKILL.md
 ```
