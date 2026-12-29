@@ -78,8 +78,17 @@ Use quando o perfil não tiver identidade própria. Para detalhes e prompts de i
 - Fundo branco ou off-white, texto preto, UMA cor de acento (padrão: vermelho).
 - Títulos em sans-serif forte; capa pode usar serifada editorial.
 - Ilustrações em estilo gravura/halftone preto e branco, com um único elemento brilhando na cor de acento (o objeto que representa a ideia do slide).
-- @ no canto superior esquerdo, contador "X/N" no superior direito, selo "Salve para depois" no inferior direito.
+- Tag discreta ou símbolo isolado no topo (nunca o lockup completo), contador "X/N" discreto, assinatura da marca no rodapé.
 - Formato 4:5 (1080×1350).
+
+## Direção de Arte Boutique (Obrigatória)
+
+Regras invioláveis para toda capa, slide de carrossel e peça estática produzida pelo estúdio:
+
+1. **Marca SEMPRE embaixo (rodapé):** proibido colocar o lockup da marca no topo de capas ou peças (no topo, no máximo o símbolo isolado + tag discreta).
+2. **Área segura do grid do Instagram (`1080×1350` a `1080×1440` de altura útil):** manter título, elementos essenciais e assinatura de rodapé dentro desse recorte central, com muito respiro negativo e escala editorial contida (nada grande demais).
+3. **Alinhamento de texto SEMPRE à esquerda (`text-align: left` / parágrafo à esquerda no Photoshop):** proibido texto centralizado; usar distribuição inteligente, hierarquia tipográfica clara e mapeamento do olhar.
+4. **Controle editável obrigatório em Photoshop (`.psd`):** toda peça estática (capas, posts, carrosséis, wallpapers e avatares) deve ser construída em `.psd` editável no Photoshop 2027 antes de exportar PNGs finais.
 
 ## 5. Revisando um carrossel existente
 

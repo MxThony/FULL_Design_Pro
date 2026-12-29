@@ -1,4 +1,4 @@
-# Contexto do Projeto (`IA_automa-o`)
+# Contexto do Projeto (`FULL_Design_Pro`)
 
 Este repositório funciona como o **hub central de skills, agentes, repertório criativo, scripts utilitários e contexto técnico** dos nossos projetos e automações com IA.
 
@@ -7,27 +7,27 @@ Este repositório funciona como o **hub central de skills, agentes, repertório 
 ## 1. Workspace Principal e Regras Obrigatórias
 
 - **Workspace principal (macOS):**
-  `~/Library/CloudStorage/GoogleDrive-candidoanthony26@gmail.com/Meu Drive/2027/GitHub`
+  `<SEU_CAMINHO>/2027/GitHub`
 - **Repositório hub:**
-  `~/Library/CloudStorage/GoogleDrive-candidoanthony26@gmail.com/Meu Drive/2027/GitHub/IA_automa-o`
+  `<SEU_CAMINHO>/FULL_Design_Pro`
 - **Symlinks globais de skills no macOS:**
-  - `~/.gemini/skills` -> `IA_automa-o/skills`
-  - `~/.gemini/config/skills` -> `IA_automa-o/skills`
+  - `~/.gemini/skills` -> `FULL_Design_Pro/skills`
+  - `~/.gemini/config/skills` -> `FULL_Design_Pro/skills`
 
 ### Convenção Padrão de Projetos Reais (`2027/`)
 
 - **Diretório padrão de todo projeto real:**
-  `~/Library/CloudStorage/GoogleDrive-candidoanthony26@gmail.com/Meu Drive/2027/<Nome_do_Projeto>/`
+  `<SEU_CAMINHO>/2027/<Nome_do_Projeto>/`
 - **Subpasta de insumos (`Assets/`):** todo projeto possui uma pasta `Assets/` contendo logos, apresentações, vídeos de inspiração, imagens e arquivos de texto com links (como `links.txt`).
-- **Regra obrigatória de entrada:** antes de iniciar qualquer trabalho em um projeto, **sempre inspecione primeiro a pasta `Assets/` do projeto**, leia todos os arquivos de texto/links (ex.: `links.txt`) e liste os insumos disponíveis antes de gerar os entregáveis dentro da própria pasta do projeto em `2027/<Nome_do_Projeto>/` (**nunca** salve entregáveis de clientes/projetos dentro de `IA_automa-o/`).
+- **Regra obrigatória de entrada:** antes de iniciar qualquer trabalho em um projeto, **sempre inspecione primeiro a pasta `Assets/` do projeto**, leia todos os arquivos de texto/links (ex.: `links.txt`) e liste os insumos disponíveis antes de gerar os entregáveis dentro da própria pasta do projeto em `2027/<Nome_do_Projeto>/` (**nunca** salve entregáveis de clientes/projetos dentro de `FULL_Design_Pro/`).
 
 ### Regra Obrigatória na Criação de Sites (Inspetor de Responsividade HTML)
 
 Sempre que criarmos ou estruturarmos um site:
 
-1. **Inspetor de Responsividade em HTML Obrigatório:** gerar também um arquivo HTML de visualização multitelas (no padrão do inspetor de responsividade usado em **N8.LOOMS**, permitindo alternar/comparar viewports **mobile**, **tablet** e **desktop**) para inspecionar o layout em várias telas.
+1. **Inspetor de Responsividade em HTML Obrigatório:** gerar também um arquivo HTML de visualização multitelas (permitindo alternar/comparar viewports **mobile**, **tablet** e **desktop**) para inspecionar o layout em várias telas.
 2. **Caixinha de URL (Site no Ar ou Localhost):** o inspetor HTML deve incluir uma caixinha de URL simples e direta para que o usuário informe o endereço a ser carregado (seja um site publicado no ar ou um endereço `localhost` / porta local), **sem forçar URL fixa** quando não houver uma definida.
-3. **Respeito à Estrutura e `Assets/`:** conferir primeiro `Assets/` do projeto antes de começar e salvar o site e o inspetor HTML dentro de `2027/<Nome_do_Projeto>/` (nunca dentro de `IA_automa-o/`).
+3. **Respeito à Estrutura e `Assets/`:** conferir primeiro `Assets/` do projeto antes de começar e salvar o site e o inspetor HTML dentro de `2027/<Nome_do_Projeto>/` (nunca dentro de `FULL_Design_Pro/`).
 
 ### Atalhos Permanentes de Aulas no Obsidian (`play` / `pausar` / `encerrar`)
 
@@ -85,7 +85,7 @@ Detalhes: [`skills/roteamento-agentes-local/SKILL.md`](./skills/roteamento-agent
 ### Estrutura do Repositório
 
 ```text
-IA_automa-o/
+FULL_Design_Pro/
 ├── CONTEXT.md                 # Contexto global, regras de economia de contexto e infraestrutura
 ├── .env.example               # Template de variaveis de ambiente (GITHUB_TOKEN, ELEVENLABS_API_KEY)
 ├── .gitignore                 # Ignora segredos, caches e midias pesadas (.mp4/.mov/.mkv/.wav/.mp3)
@@ -138,15 +138,15 @@ Resumo técnico do ambiente de monitoramento visual e automação do portão:
 
 | Propriedade | Valor |
 | :--- | :--- |
-| **Endereço local (HTTP)** | `http://192.168.0.213:8000` |
-| **Diretório no host (Windows)** | `C:\Users\Anna Júlia\Desktop\teste` |
+| **Endereço local (HTTP)** | `http://<SEU_IP_LOCAL>:8000` |
+| **Diretório no host (Windows)** | `C:\Users\<SEU_USUARIO>\Desktop\<pasta_monitoramento>` |
 | **Função principal** | Monitoramento em tempo real do portão com detecção por ROI, interfaces de visualização e integrações de alerta/automação |
 
 ### Rotas, Recursos e Integrações
 
 - **Voice Monkey API v3**: integração para disparar avisos de voz e rotinas de automação (Alexa / Voice Monkey) a partir de eventos detectados no monitoramento do portão.
-- **`/tv-pip`** (`http://192.168.0.213:8000/tv-pip`): interface/rota dedicada à visualização em modo **Picture-in-Picture (PiP)** na TV.
-- **`/viewer`** (`http://192.168.0.213:8000/viewer`): interface web principal de visualização ao vivo do monitoramento do portão.
+- **`/tv-pip`** (`http://<SEU_IP_LOCAL>:8000/tv-pip`): interface/rota dedicada à visualização em modo **Picture-in-Picture (PiP)** na TV.
+- **`/viewer`** (`http://<SEU_IP_LOCAL>:8000/viewer`): interface web principal de visualização ao vivo do monitoramento do portão.
 - **ROI (Region of Interest)**: área delimitada sobre a imagem da câmera para restringir a detecção à região relevante do portão e reduzir falsos positivos.
 - **Mini Bot**: módulo/bot auxiliar integrado ao monitoramento para acompanhamento, notificações ou comandos rápidos relacionados ao estado do portão.
 
@@ -154,5 +154,5 @@ Resumo técnico do ambiente de monitoramento visual e automação do portão:
 
 ## 3. Notas de Manutenção
 
-- Ao criar skills ou agentes voltados ao servidor do portão, referencie sempre o host `192.168.0.213:8000` e o diretório Windows `C:\Users\Anna Júlia\Desktop\teste`, validando conectividade na rede local antes de aplicar alterações.
+- Ao criar skills ou agentes voltados ao servidor do portão, referencie sempre o host `<SEU_IP_LOCAL>:8000` e o diretório Windows `C:\Users\<SEU_USUARIO>\Desktop\<pasta_monitoramento>`, validando conectividade na rede local antes de aplicar alterações.
 - Mantenha este arquivo objetivo; runbooks extensos devem viver em `skills/<nome-da-skill>/references/`.

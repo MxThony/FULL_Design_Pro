@@ -5,12 +5,13 @@
 # Uso: aider-local [nome-da-skill ...] [flags do aider, ex.: --browser, --no-git]
 set -euo pipefail
 
-HUB="$HOME/Library/CloudStorage/GoogleDrive-candidoanthony26@gmail.com/Meu Drive/2027/GitHub/IA_automa-o"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HUB="${FULL_DESIGN_PRO_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 OLLAMA_URL="${OLLAMA_URL:-http://127.0.0.1:11434}"
 OLLAMA_MODEL="${AIDER_OLLAMA_MODEL:-flint-1.1}"
 MODEL="ollama_chat/$OLLAMA_MODEL"
 
-ALIAS_LINE="alias aider-local='\"\$HOME/Library/CloudStorage/GoogleDrive-candidoanthony26@gmail.com/Meu Drive/2027/GitHub/IA_automa-o/scripts/aider_local.sh\"'"
+ALIAS_LINE="alias aider-local='\"$HUB/scripts/aider_local.sh\"'"
 
 die() {
   echo "ERRO: $*" >&2

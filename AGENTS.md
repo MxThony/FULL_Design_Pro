@@ -1,4 +1,4 @@
-# Regras Permanentes de Agentes (`IA_automa-o`)
+# Regras Permanentes de Agentes (`FULL_Design_Pro`)
 
 Este arquivo é a fonte única de regras do estúdio e espelha [`GEMINI.md`](./GEMINI.md) de forma 100% idêntica para compatibilidade entre todos os agentes (Antigravity / `agy`, Gemini CLI, Aider Local, OpenCode, Codex e Claude Code).
 
@@ -28,7 +28,7 @@ Este arquivo é a fonte única de regras do estúdio e espelha [`GEMINI.md`](./G
 ### 3. Política Free-First & Proteção de Créditos (Google Flow / Kling / Magnific)
 - O MCP `flow` roda com `FLOW_MCP_DEFAULT_MAX_CREDITS=0` (*quote-only* / *dry-run* para vídeos pagos; imagens **Nano Banana 3** custam `0` créditos).
 - Ordem obrigatória: (1) gerar primeiro frames, rascunhos, personagens e imagens gratuitas (Nano Banana 3 / cota diária), (2) testar movimento gratuito no **Wan 2.2** quando aplicável, (3) só gastar créditos pagos no Google Flow (Veo/Omni), Kling ou Magnific após apresentar cotação e receber aprovação explícita do usuário.
-- Nunca pedir senha nem tentar logar pelo usuário; para autenticar o Google Flow, apenas abrir o Chrome dedicado (`npm --prefix /Users/macbookpro/mcp-servers/flow-mcp run login`) e avisar o usuário.
+- Nunca pedir senha nem tentar logar pelo usuário; para autenticar o Google Flow, apenas abrir o Chrome dedicado (`npm --prefix ~/mcp-servers/flow-mcp run login`) e avisar o usuário.
 
 ### 4. Roteamento de Executores no Mac (Resumo)
 Detalhes: [`skills/roteamento-agentes-local/SKILL.md`](./skills/roteamento-agentes-local/SKILL.md).
@@ -44,7 +44,7 @@ Detalhes: [`skills/roteamento-agentes-local/SKILL.md`](./skills/roteamento-agent
 - Se faltar vídeo/arte final, exibir card tipográfico limpo ("Em produção") na paleta oficial do cliente e deixar qualquer aviso **fora** da área da arte.
 - Respeitar estritamente o filtro de período/quinzena ativo (ex.: `quinzena=q1` mostra apenas Dias 01 a 15 em todas as abas; nunca vazar `Dia 16+`).
 - No mobile, abrir simuladores em nova aba limpa, sem barras brancas do portal empilhadas sobre a barra estilo Instagram.
-- **Isolamento 100% multi-tenant no Portal e `/simulador/`:** um cliente **NUNCA** pode ver dados, mídia ou estado de outro cliente (mobile ou desktop). Proibido fallback hardcoded para `youboost` ou qualquer outro cliente; `localStorage`/`sessionStorage` devem usar chaves isoladas por `tenant_slug`.
+- **Isolamento 100% multi-tenant no Portal e `/simulador/`:** um cliente **NUNCA** pode ver dados, mídia ou estado de outro cliente (mobile ou desktop). Proibido fallback hardcoded para `<slug_de_cliente>` ou qualquer outro cliente; `localStorage`/`sessionStorage` devem usar chaves isoladas por `tenant_slug`.
 
 ### 6. Preservação, Higiene e Trilha de Auditoria Pre-Mortem
 - **Preservação Carola:** nunca apagar material original feito com a Carola (preservar sempre em `assets/originais_carola/`).

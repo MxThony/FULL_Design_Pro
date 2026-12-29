@@ -1,0 +1,371 @@
+/* ==========================================================================
+   CURVO MOCKUPS SHOWCASE : CARROSSEL EM CAMADAS (HTML) -> GRADE 3x2 (PDF)
+   Fonte literal: brandbook-curvo-2027.html (.mock-carousel-wrap / .mock-stage)
+   Zero #FFFFFF / #000000 puros (Regra 8: Mineral #F6F6F4 / Grafite #141414)
+   ========================================================================== */
+
+.mock-carousel-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mock-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(290px, 45vh, 430px);
+  overflow-x: clip;
+  overflow-y: visible;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mock-stage.is-dragging { cursor: grabbing; }
+
+.mock-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mock-carousel .mock-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(530px, 62vw);
+  max-width: 92%;
+  transform-origin: center center;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(13, 13, 13, 0.10);
+  background: #FAFAF8;
+  will-change: transform, opacity, filter;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.52s ease,
+              border-color 0.35s ease;
+}
+
+.mock-carousel .mock-card[data-pos="0"] {
+  z-index: 10;
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate(-50%, -50%) scale(1);
+  border-color: rgba(30, 58, 47, 0.24);
+  box-shadow: 0 26px 56px rgba(13, 13, 13, 0.16), 0 6px 18px rgba(13, 13, 13, 0.06);
+}
+.mock-carousel .mock-card[data-pos="1"] {
+  z-index: 6;
+  opacity: 0.64;
+  filter: blur(3.5px);
+  cursor: pointer;
+  transform: translate(calc(-50% + 48%), calc(-50% + 18px)) scale(0.75);
+  box-shadow: 0 18px 40px rgba(13, 13, 13, 0.10);
+}
+.mock-carousel .mock-card[data-pos="-1"] {
+  z-index: 6;
+  opacity: 0.64;
+  filter: blur(3.5px);
+  cursor: pointer;
+  transform: translate(calc(-50% - 48%), calc(-50% + 18px)) scale(0.75);
+  box-shadow: 0 18px 40px rgba(13, 13, 13, 0.10);
+}
+.mock-carousel .mock-card[data-pos="2"] {
+  z-index: 3;
+  opacity: 0.28;
+  filter: blur(7px);
+  cursor: pointer;
+  transform: translate(calc(-50% + 76%), calc(-50% + 34px)) scale(0.55);
+  box-shadow: none;
+}
+.mock-carousel .mock-card[data-pos="-2"] {
+  z-index: 3;
+  opacity: 0.28;
+  filter: blur(7px);
+  cursor: pointer;
+  transform: translate(calc(-50% - 76%), calc(-50% + 34px)) scale(0.55);
+  box-shadow: none;
+}
+.mock-carousel .mock-card[data-pos="3"] {
+  z-index: 1;
+  opacity: 0;
+  filter: blur(10px);
+  pointer-events: none;
+  transform: translate(-50%, calc(-50% + 40px)) scale(0.42);
+}
+
+.mock-carousel .mock-card:not([data-pos="0"]) * { pointer-events: none; }
+.mock-carousel .mock-card[data-pos="1"]:hover,
+.mock-carousel .mock-card[data-pos="-1"]:hover { opacity: 0.84; filter: blur(1.8px); }
+.mock-carousel .mock-card[data-pos="2"]:hover,
+.mock-carousel .mock-card[data-pos="-2"]:hover { opacity: 0.46; filter: blur(4px); }
+
+.mock-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: clamp(210px, 33vh, 335px);
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #ECECE8;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  display: block;
+}
+.mock-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.mock-card[data-pos="0"]:hover .mock-thumb img { transform: scale(1.025); }
+
+.mock-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #FAFAF8;
+  color: #0D0D0D;
+}
+.mock-title { font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.mock-sub { font-size: 10.5px; color: rgba(13, 13, 13, 0.58); margin-top: 2px; }
+
+.mock-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(13, 13, 13, 0.14);
+  background: rgba(246, 246, 244, 0.90);
+  color: #0D0D0D;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(13, 13, 13, 0.10);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.mock-nav-btn:hover {
+  background: #1E3A2F;
+  border-color: #1E3A2F;
+  color: #F6F6F4;
+  transform: translateY(-50%) scale(1.06);
+}
+.mock-nav-btn--prev { left: max(8px, calc(50% - 332px)); }
+.mock-nav-btn--next { right: max(8px, calc(50% - 332px)); }
+.mock-nav-btn svg { width: 18px; height: 18px; display: block; }
+
+.mock-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mock-dots { display: inline-flex; align-items: center; gap: 7px; }
+.mock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(13, 13, 13, 0.20);
+  cursor: pointer;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+.mock-dot.is-active { width: 24px; background: #1E3A2F; }
+.mock-counter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(13, 13, 13, 0.62);
+}
+
+.slide--dark .mock-carousel .mock-card,
+.slide--forest .mock-carousel .mock-card,
+[data-theme="dark"] .mock-carousel .mock-card {
+  background: #1B1B1A;
+  border-color: rgba(246, 246, 244, 0.12);
+}
+.slide--dark .mock-carousel .mock-card[data-pos="0"],
+.slide--forest .mock-carousel .mock-card[data-pos="0"],
+[data-theme="dark"] .mock-carousel .mock-card[data-pos="0"] {
+  border-color: rgba(143, 184, 165, 0.42);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.46), 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+.slide--dark .mock-meta,
+.slide--forest .mock-meta,
+[data-theme="dark"] .mock-meta {
+  background: #1B1B1A;
+  color: #F6F6F4;
+  border-top: 1px solid rgba(246, 246, 244, 0.08);
+}
+.slide--dark .mock-sub,
+.slide--forest .mock-sub,
+[data-theme="dark"] .mock-sub { color: rgba(246, 246, 244, 0.62); }
+.slide--dark .mock-nav-btn,
+.slide--forest .mock-nav-btn,
+[data-theme="dark"] .mock-nav-btn {
+  background: rgba(28, 28, 27, 0.88);
+  border-color: rgba(246, 246, 244, 0.22);
+  color: #F6F6F4;
+}
+.slide--dark .mock-nav-btn:hover,
+.slide--forest .mock-nav-btn:hover,
+[data-theme="dark"] .mock-nav-btn:hover {
+  background: #8FB8A5;
+  border-color: #8FB8A5;
+  color: #0D0D0D;
+}
+.slide--dark .mock-dot,
+.slide--forest .mock-dot,
+[data-theme="dark"] .mock-dot { background: rgba(246, 246, 244, 0.24); }
+.slide--dark .mock-dot.is-active,
+.slide--forest .mock-dot.is-active,
+[data-theme="dark"] .mock-dot.is-active { background: #8FB8A5; }
+.slide--dark .mock-counter,
+.slide--forest .mock-counter,
+[data-theme="dark"] .mock-counter { color: rgba(246, 246, 244, 0.66); }
+
+/* Lightbox oficial com navegacao x / < / > / Esc */
+.mock-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 88px;
+  background: rgba(13, 13, 13, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mock-lightbox.is-open { display: flex; }
+.mock-lb-box {
+  position: relative;
+  max-width: 980px;
+  width: 100%;
+  background: #141414;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 246, 244, 0.14);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.mock-lb-box img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  display: block;
+  background: #0D0D0D;
+}
+.mock-lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  color: #F6F6F4;
+  font-size: 13px;
+}
+.mock-lb-close {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 10010;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(246, 246, 244, 0.35);
+  background: rgba(246, 246, 244, 0.94);
+  color: #0D0D0D;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.mock-lb-close:hover { background: #1E3A2F; border-color: #1E3A2F; color: #F6F6F4; transform: scale(1.07); }
+.mock-lb-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10005;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(246, 246, 244, 0.28);
+  background: rgba(20, 20, 20, 0.72);
+  color: #F6F6F4;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.mock-lb-nav:hover { background: #1E3A2F; border-color: #8FB8A5; transform: translateY(-50%) scale(1.08); }
+.mock-lb-nav--prev { left: 24px; }
+.mock-lb-nav--next { right: 24px; }
+
+/* Desktop curto */
+@media screen and (max-height: 670px) and (min-width: 861px) {
+  .mock-stage { height: 256px; }
+  .mock-carousel .mock-card { width: min(420px, 54vw); }
+  .mock-thumb { max-height: 200px; }
+}
+
+/* Mobile */
+@media (max-width: 780px) {
+  .mock-stage { height: clamp(270px, 44vh, 360px); }
+  .mock-carousel .mock-card { width: 82vw; }
+  .mock-carousel .mock-card[data-pos="1"] { transform: translate(calc(-50% + 58%), calc(-50% + 14px)) scale(0.72); }
+  .mock-carousel .mock-card[data-pos="-1"] { transform: translate(calc(-50% - 58%), calc(-50% + 14px)) scale(0.72); }
+  .mock-nav-btn--prev { left: 6px; width: 38px; height: 38px; }
+  .mock-nav-btn--next { right: 6px; width: 38px; height: 38px; }
+  .mock-lightbox { padding: 20px 56px; }
+  .mock-lb-nav { width: 40px; height: 40px; }
+  .mock-lb-nav--prev { left: 10px; }
+  .mock-lb-nav--next { right: 10px; }
+  .mock-lb-close { top: 14px; right: 14px; width: 40px; height: 40px; }
+}
+
+/* @MEDIA PRINT : DESMONTA AUTOMATICAMENTE EM GRADE ESTATICA 3x2 GRANDE E NITIDA */
+@media print {
+  .mock-carousel-wrap { gap: 0 !important; margin-top: 2px !important; }
+  .mock-stage { height: auto !important; overflow: visible !important; cursor: default !important; }
+  .mock-carousel {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    height: auto !important;
+  }
+  .mock-carousel .mock-card {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    box-shadow: none !important;
+    pointer-events: auto !important;
+  }
+  .mock-carousel .mock-card:nth-child(n+7) { display: none !important; }
+  .mock-thumb { aspect-ratio: 16 / 10 !important; max-height: 226px !important; }
+  .mock-nav-btn, .mock-controls, .mock-lightbox { display: none !important; }
+}

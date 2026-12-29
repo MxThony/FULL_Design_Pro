@@ -91,3 +91,26 @@ Organize o documento em seções curtas, diretas e fáceis de consultar (formato
 - [ ] Todos os links externos solicitados pelo usuário estão presentes em botões limpos com `target="_blank" rel="noopener noreferrer"`.
 - [ ] Texto 100% vetorial, sem travessões, sem emojis e sem clichês de IA.
 - [ ] Exportado com `python3 scripts/exportar_branding.py` gerando `*-standalone.html`, `*-alta.pdf` e `*-low.pdf` com links clicáveis verificados.
+
+
+## Regras de Direção de Arte e Entrega de Marcas de Alto Padrão
+
+- **Respiro e escala contida (luxo silencioso):** marcas de alto padrão nunca tentam preencher todo o quadrado, card ou palco. A logo ou símbolo deve ocupar no máximo **35% a 48% da largura** (ou **32% a 42% da altura** em símbolos/monogramas) do seu contêiner, com padding generoso (**24% a 32%** ao redor).
+- **Botões clicáveis de download no brandbook (obrigatório):** todo brandbook HTML/PDF deve incluir botões discretos e clicáveis para baixar logos oficiais (ZIP/SVG/PNG/PDF), fontes tipográficas (Google Fonts ou pasta de fontes) e arquivos essenciais do kit da marca, preservando hiperlinks reais nos PDFs.
+- **Social media com foco absoluto na imagem:** o feed deve priorizar a fotografia da obra/produto, sem cards fracos com texto grande sobre fundo liso e sem mockups de versões antigas da marca. Assinatura oficial aplicada pequena no canto inferior direito com contraste garantido (véu sutil quando necessário).
+- **Entrega limpa em `05_FINALIZADOS/`:** na pasta finalizada do cliente entra apenas o arquivo final redondinho (1 único HTML autocontido offline + PDFs finais). O HTML fonte editável fica em `03_APR/` ou `02_ESTUDO/`, nunca duplicado junto do standalone.
+
+
+## Trava Obrigatória de Brandbooks (Alto Padrão + iPhone Safari)
+
+Antes de entregar ou rodar `scripts/exportar_branding.py`, rode obrigatoriamente:
+`python3 scripts/auditar_brandbook.py <caminho/brandbook.html>`
+
+Regras permanentes auditadas (nunca pular):
+- **Respiro e escala contida:** marcas de alto padrão nunca preenchem o quadrado todo. Logo/símbolo ocupa no máximo **35% a 48% da largura** (ou **32% a 42% da altura** em símbolos) com **24% a 32% de padding** ao redor.
+- **Botões clicáveis de download:** todo brandbook HTML/PDF inclui botões para baixar logos oficiais (ZIP/SVG/PNG/PDF) e fontes tipográficas (Google Fonts ou pasta local), preservados como links vetoriais nos PDFs.
+- **Social media 100% focado na imagem:** sem cards fracos com texto grande sobre fundo liso e sem mockups com marcas antigas. Logo oficial pequena no canto inferior direito com contraste garantido.
+- **Mobile e iPhone Safari sem bug:** obrigatório `viewport-fit=cover`, `100dvh`, `visualViewport`, `-webkit-text-size-adjust: 100%`, `safe-area-inset`, `overflow-x: hidden`, `orientationchange` e escala mínima `<= 0.14` (nunca `0.25`, que estoura iPhone 390px). No `@media print`, zerar `box-shadow` e `filter`.
+- **Entrega limpa em `05_FINALIZADOS/`:** na pasta finalizada do cliente entra apenas **1 HTML autocontido offline redondinho** + PDFs finais. O HTML fonte editável fica em `03_APR/` ou `02_ESTUDO/`.
+- **Sumário e evolução da navegação:** todo brandbook HTML deve ter sumário clicável com todas as lâminas, contador (01 / N), barra de progresso, destaque da seção ativa e atalhos de teclado (ocultos no `@media print`).
+- **Assinatura Curvo, Branding:** usar sempre o lockup completo (símbolo seta 45° + wordmark) acompanhado apenas de "por" (nunca "Identidade por").
